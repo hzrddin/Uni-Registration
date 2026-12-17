@@ -20,5 +20,5 @@ A Java application demonstrating the use of **Concurrent Collections** (`List`, 
 │   ├── TASK4/
 │   │   └── QueueMain.java      # ConcurrentLinkedQueue
 │   └── TASK5/
-│       └── ParallelMain.java   # Parallel Stream Analysis
+│       └── ParallelMain.java   # Parallel Stream
 └── pom.xml
