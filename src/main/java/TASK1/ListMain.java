@@ -4,6 +4,8 @@ import java.util.concurrent.CopyOnWriteArrayList;
 
 public class ListMain {
     public static void main(String[] args) {
+
+        //50 Registration
         CopyOnWriteArrayList<String> registrations = new CopyOnWriteArrayList<>();
         registrations.add("S001");
         registrations.add("S002");
@@ -56,18 +58,22 @@ public class ListMain {
         registrations.add("S049");
         registrations.add("S050");
 
-        System.out.println("\n--- Registration Records ---");
+        //Print All Record
+        System.out.println("\n- Registration Records -");
         for (String record : registrations) {
             System.out.println(record);
         }
 
-        System.out.println("\n--- Total Registrations ---");
+        //Total
+        System.out.println("\n- Total Registrations -");
         System.out.println("Total registrations: " + registrations.size());
 
-        System.out.println("\n--- Contains Registrations ---");
+        //Specific Registration
+        System.out.println("\n- Contains Registrations -");
         System.out.println("Does registrations contain S050?: " + registrations.contains("S050"));
 
-        System.out.println("\n--- Registrations at Index Position 10 ---");
+        //Index 10
+        System.out.println("\n- Registrations at Index Position 10 -");
         System.out.println("Registration Record at Index 10: " + registrations.get(10));
     }
 }

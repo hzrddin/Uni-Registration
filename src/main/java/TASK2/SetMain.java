@@ -2,44 +2,36 @@ package TASK2;
 
 import java.util.concurrent.CopyOnWriteArraySet;
 
+
 public class SetMain {
-    public static void main(String[] args) throws InterruptedException {
-        CopyOnWriteArraySet<String> courseSet = new CopyOnWriteArraySet<>();
+    public static void main(String[] args) {
+        CopyOnWriteArraySet<String> courseCode = new CopyOnWriteArraySet<>();
 
-        // 10 different course codes; 50 threads pick from them, so there will be many duplicates
-        String[] courses = {"STIWK3014", "STIAK1113", "STIDK3014", "STIJK2024", "STINK2044",
-                "STIWK2013", "STIAK2023", "STIDK2033", "STIJK3043", "STINK3053"};
+        // Add course codes into the Set
+        courseCode.add("STIWK3104");
+        courseCode.add("STIAK1113");
+        courseCode.add("STIDK2033");
+        courseCode.add("STINK2044");
+        courseCode.add("STIWK2013");
 
-        // Create and start 50 threads
-        Thread[] threads = new Thread[50];
-        for (int i = 0; i < 50; i++) {
-            threads[i] = new Thread(new RegistrationSetTask(courseSet, courses[i % courses.length]));
-            threads[i].start();
-        }
+        // Attempt to add duplicate courses
+        System.out.println("\n- Adding Duplicate Course Code -");
+        boolean isAdded = courseCode.add("STIWK3104");
+        System.out.println("Was duplicate STIWK3104 added?: " + isAdded);
 
-        // Wait for all threads to finish
-        for (Thread t : threads) {
-            t.join();
-        }
+        // Display all unique courses
+        System.out.println("\n- Display All Unique Course Codes -");
+        System.out.println(courseCode);
+        System.out.println("Total unique courses: " + courseCode.size());
 
-        // 1. Add a duplicate course code
-        System.out.println("\nAdd duplicate 'STIWK3014': " + courseSet.add("STIWK3014"));
+        // Check whether a course code exists
+        System.out.println("\n- Check Whether Course Code Exists -");
+        System.out.println("Does STIAK1113 exist?: " + courseCode.contains("STIAK1113"));
 
-        // 2. Display all unique course codes
-        System.out.println("\n=== Unique Course Codes ===");
-        for (String code : courseSet) {
-            System.out.println(code);
-        }
-        System.out.println("Total unique course codes: " + courseSet.size());
-
-        // 3. Check whether a course code exists
-        String searchCode = "STIDK3014";
-        System.out.println("\nContains '" + searchCode + "'? " + courseSet.contains(searchCode));
-
-        // 4. Remove one course code
-        String removeCode = "STINK2044";
-        System.out.println("\nRemove '" + removeCode + "': " + courseSet.remove(removeCode));
-        System.out.println("Check '" + removeCode + "' after removal? " + courseSet.contains(removeCode));
-        System.out.println("Total unique course codes after removal: " + courseSet.size());
+        // Remove one course code
+        System.out.println("\n--- Remove STIAK1113 ---");
+        System.out.println("Removing STIAK1113: " + courseCode.remove("STIAK1113"));
+        System.out.println("All course codes after removal: " + courseCode);
+        System.out.println("Total unique courses after removal: " + courseCode.size());
     }
 }
