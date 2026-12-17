@@ -10,7 +10,7 @@ public class ListMain {
         // Thread 1: Adds students 1-25
         Thread t1 = new Thread(() -> {
             for (int i = 1; i <= 25; i++) {
-                String record = String.format("S%04d - %s", i, courses[i % courses.length]);
+                String record = "S" + i + " - " + courses[i % courses.length];
                 registrationList.add(record);
                 System.out.println("[" + Thread.currentThread().getName() + "] Added: " + record);
             }
@@ -19,7 +19,7 @@ public class ListMain {
         // Thread 2: Adds students 26-50
         Thread t2 = new Thread(() -> {
             for (int i = 26; i <= 50; i++) {
-                String record = String.format("S%04d - %s", i, courses[i % courses.length]);
+                String record = "S" + i + " - " + courses[i % courses.length];
                 registrationList.add(record);
                 System.out.println("[" + Thread.currentThread().getName() + "] Added: " + record);
             }
@@ -43,7 +43,7 @@ public class ListMain {
         System.out.println("\nTotal Registration Requests: " + registrationList.size());
 
         // 3. Check whether a specific record exists
-        String searchRecord = "S0010 - STIWK3014";
+        String searchRecord = "S10 - STIWK3014";
         System.out.println("Contains '" + searchRecord + "'? = " + registrationList.contains(searchRecord));
 
         // 4. Retrieve and display the record at index 10 using get()
