@@ -4,20 +4,19 @@ import java.util.concurrent.CopyOnWriteArraySet;
 
 public class RegistrationSetTask implements Runnable {
     private final CopyOnWriteArraySet<String> courseSet;
-    private final String[] courseCodes;
+    private final String courseCode;
 
-    public RegistrationSetTask(CopyOnWriteArraySet<String> courseSet, String[] courseCodes) {
+    public RegistrationSetTask(CopyOnWriteArraySet<String> courseSet, String courseCode) {
         this.courseSet = courseSet;
-        this.courseCodes = courseCodes;
+        this.courseCode = courseCode;
     }
 
     @Override
     public void run() {
-        for (String code : courseCodes) {
-            // add() returns true if added, false if the code already exists
-            boolean added = courseSet.add(code);
-            System.out.println("[" + Thread.currentThread().getName() + "] add(" + code + ") = " + added
-                    + (added ? "" : "  (duplicate rejected)"));
-        }
+        // Each thread adds one course code
+        // add() returns true if added, false if the code already exists
+        boolean added = courseSet.add(courseCode);
+        System.out.println("[" + Thread.currentThread().getName() + "] add(" + courseCode + ") = " + added
+                + (added ? "" : "  (duplicate rejected)"));
     }
 }
