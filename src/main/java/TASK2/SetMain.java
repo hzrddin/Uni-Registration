@@ -6,44 +6,36 @@ public class SetMain {
     public static void main(String[] args) throws InterruptedException {
         CopyOnWriteArraySet<String> courseSet = new CopyOnWriteArraySet<>();
 
-        // Thread 1: Adds initial course codes
-        Thread t1 = new Thread(() -> {
-            String[] courses = {"STIWK3014", "STIAK1113", "STIDK3014", "STIJK2024", "STINK2044"};
-            for (String course : courses) {
-                boolean added = courseSet.add(course);
-                System.out.println("[" + Thread.currentThread().getName() + "] Add " + course + " -> " + added);
-            }
-        }, "SetThread-1");
+        // T1 adds 6 codes; T2 adds 7 codes; 3 duplicates
+        String[] codes1 = {"STIWK3014", "STIAK1113", "STIDK3014", "STIJK2024", "STINK2044", "STIWK2013"};
+        String[] codes2 = {"STIAK2023", "STIWK3014", "STIDK2033", "STIJK2024", "STIJK3043", "STINK3053", "STIAK1113"};
 
-        // Thread 2: Attempts to add duplicate course codes + 1 new course
-        Thread t2 = new Thread(() -> {
-            String[] duplicates = {"STIWK3014", "STIAK1113", "STIDK3014", "STIW3054"};
-            for (String course : duplicates) {
-                boolean added = courseSet.add(course);
-                System.out.println("[" + Thread.currentThread().getName() + "] Add " + course + " -> " + added);
-            }
-        }, "SetThread-2");
+        Thread t1 = new Thread(new RegistrationSetTask(courseSet, codes1), "CourseThread-1");
+        Thread t2 = new Thread(new RegistrationSetTask(courseSet, codes2), "CourseThread-2");
 
         t1.start();
         t2.start();
-
         t1.join();
         t2.join();
 
-        // 1. Display all unique course codes
-        System.out.println("\n=== All Unique Course Codes ===");
-        System.out.println(courseSet);
-        System.out.println("Total unique courses: " + courseSet.size());
+        // 1. Add a duplicate course code
+        System.out.println("\nAdd duplicate 'STIWK3014': " + courseSet.add("STIWK3014"));
 
-        // 2. Check whether a course code exists using contains()
-        String checkCourse = "STIWK3014";
-        System.out.println("Contains '" + checkCourse + "'? = " + courseSet.contains(checkCourse));
+        // 2. Display all unique course codes
+        System.out.println("\n=== Unique Course Codes ===");
+        for (String code : courseSet) {
+            System.out.println(code);
+        }
+        System.out.println("Total unique course codes: " + courseSet.size());
 
-        // 3. Remove one course code using remove()
-        String removeCourse = "STINK2044";
-        courseSet.remove(removeCourse);
-        System.out.println("\nAfter removing '" + removeCourse + "':");
-        System.out.println(courseSet);
-        System.out.println("Total unique courses: " + courseSet.size());
+        // 3. Check whether a course code exists
+        String searchCode = "STIDK3014";
+        System.out.println("\nContains '" + searchCode + "'? " + courseSet.contains(searchCode));
+
+        // 4. Remove one course code
+        String removeCode = "STINK2044";
+        System.out.println("\nRemove '" + removeCode + "': " + courseSet.remove(removeCode));
+        System.out.println("Check '" + removeCode + "' after removal? " + courseSet.contains(removeCode));
+        System.out.println("Total unique course codes after removal: " + courseSet.size());
     }
 }
