@@ -16,6 +16,7 @@ public class QueueMain {
         courseRecords.offer("S007 - STIAK1113");
         courseRecords.offer("S008 - STIDK2033");
         courseRecords.offer("S009 - STINK2044");
+        courseRecords.offer("S010 - STIAK1113");
 
         // Display the first request waiting to be processed
         System.out.println("\n- Display First Request -");
