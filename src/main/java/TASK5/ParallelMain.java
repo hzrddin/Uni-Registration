@@ -59,19 +59,21 @@ public class ParallelMain {
         courseRecords.put("S049", "STINK2044");
         courseRecords.put("S050", "STIWK2013");
 
-        // Student count for each course
-        String[] courses = {"STIWK3104", "STIAK1113", "STIDK2033", "STINK2044", "STIWK2013"};
+        // Student count for each course (derived automatically)
         ConcurrentHashMap<String, Long> totals = new ConcurrentHashMap<>();
 
         System.out.println("\n- Student Count Per Course -");
-        for (String course : courses) {
-            long total = courseRecords.values()
-                    .parallelStream()
-                    .filter(c -> c.equals(course))
-                    .count();
-            totals.put(course, total);
-            System.out.println(course + " : " + total);
-        }
+        courseRecords.values()
+                .parallelStream()
+                .distinct()
+                .forEach(course -> {
+                    long total = courseRecords.values()
+                            .parallelStream()
+                            .filter(c -> c.equals(course))
+                            .count();
+                    totals.put(course, total);
+                    System.out.println(course + " : " + total);
+                });
 
         // Identify the most popular course
         System.out.println("\n- Most Popular Course -");
