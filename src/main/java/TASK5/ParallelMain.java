@@ -1,69 +1,89 @@
-//package TASK5;
-//
-//import java.util.List;
-//import java.util.Map;
-//import java.util.Set;
-//import java.util.concurrent.ConcurrentHashMap;
-//import java.util.concurrent.CopyOnWriteArraySet;
-//import java.util.stream.Collectors;
-//
-//public class ParallelMain {
-//    public static void main(String[] args) throws InterruptedException {
-//        // Registration data from Task 3 (student ID -> course)
-//        ConcurrentHashMap<String, String> registrationMap = new ConcurrentHashMap<>();
-//
-//        Thread t1 = new Thread(new RegistrationMapTask(registrationMap, 1, 25), "RegThread-1");
-//        Thread t2 = new Thread(new RegistrationMapTask(registrationMap, 26, 50), "RegThread-2");
-//        t1.start();
-//        t2.start();
-//        t1.join();
-//        t2.join();
-//
-//        // Late registrations during add/drop (S51-S58 join STIWK3014), so one course clearly leads
-//        for (int i = 51; i <= 58; i++) {
-//            registrationMap.put("S" + i, "STIWK3014");
-//        }
-//
-//        System.out.println("\nTotal registrations: " + registrationMap.size());
-//
-//        // 1. Count the number of students registered for each course (parallelStream + filter + count)
-//        List<String> courses = registrationMap.values().stream()
-//                .distinct()
-//                .sorted()
-//                .collect(Collectors.toList());
-//
-//        ConcurrentHashMap<String, Long> courseCounts = new ConcurrentHashMap<>();
-//        System.out.println("\n=== Students per Course ===");
-//        for (String course : courses) {
-//            long count = registrationMap.values().parallelStream()
-//                    .filter(c -> c.equals(course))
-//                    .count();
-//            courseCounts.put(course, count);
-//            System.out.println(course + " : " + count);
-//        }
-//
-//        // 2. Identify the most popular course (all courses that share the highest count)
-//        long maxCount = courseCounts.values().stream().max(Long::compare).get();
-//        System.out.println("\n=== Most Popular Course ===");
-//        courseCounts.entrySet().stream()
-//                .filter(e -> e.getValue() == maxCount)
-//                .forEach(e -> System.out.println(e.getKey() + " with " + e.getValue() + " students"));
-//
-//        // 3. Display thread names used during parallel processing (parallelStream + forEach)
-//        Set<String> threadNames = new CopyOnWriteArraySet<>();
-//        registrationMap.entrySet().parallelStream().forEach(entry -> {
-//            threadNames.add(Thread.currentThread().getName());
-//            try {
-//                Thread.sleep(5); // simulate processing time for each registration
-//            } catch (InterruptedException e) {
-//                Thread.currentThread().interrupt();
-//            }
-//        });
-//
-//        System.out.println("\n=== Threads Used in Parallel Processing ===");
-//        for (String name : threadNames) {
-//            System.out.println(name);
-//        }
-//        System.out.println("Total threads used: " + threadNames.size());
-//    }
-//}
+package TASK5;
+
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+
+public class ParallelMain {
+    public static void main(String[] args) {
+        ConcurrentHashMap<String, String> courseRecords = new ConcurrentHashMap<>();
+
+        // 50 Registration data
+        courseRecords.put("S001", "STIWK3104");
+        courseRecords.put("S002", "STIAK1113");
+        courseRecords.put("S003", "STIDK2033");
+        courseRecords.put("S004", "STINK2044");
+        courseRecords.put("S005", "STIWK2013");
+        courseRecords.put("S006", "STIDK2033");
+        courseRecords.put("S007", "STIAK1113");
+        courseRecords.put("S008", "STIDK2033");
+        courseRecords.put("S009", "STINK2044");
+        courseRecords.put("S010", "STIWK2013");
+        courseRecords.put("S011", "STIDK2033");
+        courseRecords.put("S012", "STIAK1113");
+        courseRecords.put("S013", "STIDK2033");
+        courseRecords.put("S014", "STINK2044");
+        courseRecords.put("S015", "STIWK2013");
+        courseRecords.put("S016", "STIWK3104");
+        courseRecords.put("S017", "STIAK1113");
+        courseRecords.put("S018", "STIDK2033");
+        courseRecords.put("S019", "STINK2044");
+        courseRecords.put("S020", "STIWK2013");
+        courseRecords.put("S021", "STIWK3104");
+        courseRecords.put("S022", "STIAK1113");
+        courseRecords.put("S023", "STIDK2033");
+        courseRecords.put("S024", "STINK2044");
+        courseRecords.put("S025", "STIWK2013");
+        courseRecords.put("S026", "STIWK3104");
+        courseRecords.put("S027", "STIAK1113");
+        courseRecords.put("S028", "STIDK2033");
+        courseRecords.put("S029", "STINK2044");
+        courseRecords.put("S030", "STIWK2013");
+        courseRecords.put("S031", "STIWK3104");
+        courseRecords.put("S032", "STIAK1113");
+        courseRecords.put("S033", "STIDK2033");
+        courseRecords.put("S034", "STINK2044");
+        courseRecords.put("S035", "STIWK2013");
+        courseRecords.put("S036", "STIWK3104");
+        courseRecords.put("S037", "STIAK1113");
+        courseRecords.put("S038", "STIDK2033");
+        courseRecords.put("S039", "STINK2044");
+        courseRecords.put("S040", "STIWK2013");
+        courseRecords.put("S041", "STIWK3104");
+        courseRecords.put("S042", "STIAK1113");
+        courseRecords.put("S043", "STIDK2033");
+        courseRecords.put("S044", "STINK2044");
+        courseRecords.put("S045", "STIWK2013");
+        courseRecords.put("S046", "STIWK3104");
+        courseRecords.put("S047", "STIAK1113");
+        courseRecords.put("S048", "STIDK2033");
+        courseRecords.put("S049", "STINK2044");
+        courseRecords.put("S050", "STIWK2013");
+
+        // Student count for each course
+        String[] courses = {"STIWK3104", "STIAK1113", "STIDK2033", "STINK2044", "STIWK2013"};
+        ConcurrentHashMap<String, Long> totals = new ConcurrentHashMap<>();
+
+        System.out.println("\n- Student Count Per Course -");
+        for (String course : courses) {
+            long total = courseRecords.values()
+                    .parallelStream()
+                    .filter(c -> c.equals(course))
+                    .count();
+            totals.put(course, total);
+            System.out.println(course + " : " + total);
+        }
+
+        // Identify the most popular course
+        System.out.println("\n- Most Popular Course -");
+        totals.entrySet()
+                .parallelStream()
+                .max(Map.Entry.<String, Long>comparingByValue().thenComparing(Map.Entry.comparingByKey()))
+                .ifPresent(e -> System.out.println(e.getKey() + " : " + e.getValue() + " students"));
+
+        // Display thread names used during processing using forEach()
+        System.out.println("\n- Thread Names Used During Parallel Processing -");
+        courseRecords.values()
+                .parallelStream()
+                .forEach(course -> System.out.println(Thread.currentThread().getName() + " processing " + course));
+    }
+}

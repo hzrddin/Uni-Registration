@@ -13,12 +13,12 @@ public class MapMain {
         courseRecords.put("S003", "STIDK2033");
         courseRecords.put("S004", "STINK2044");
         courseRecords.put("S005", "STIWK2013");
-        courseRecords.put("S006", "STIWK3104");
+        courseRecords.put("S006", "STIDK2033");
         courseRecords.put("S007", "STIAK1113");
         courseRecords.put("S008", "STIDK2033");
         courseRecords.put("S009", "STINK2044");
         courseRecords.put("S010", "STIWK2013");
-        courseRecords.put("S011", "STIWK3104");
+        courseRecords.put("S011", "STIDK2033");
         courseRecords.put("S012", "STIAK1113");
         courseRecords.put("S013", "STIDK2033");
         courseRecords.put("S014", "STINK2044");
