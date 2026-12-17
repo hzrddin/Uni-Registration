@@ -3,33 +3,32 @@ package TASK4;
 import java.util.concurrent.ConcurrentLinkedQueue;
 
 public class QueueMain {
-    public static void main(String[] args) throws InterruptedException {
-        ConcurrentLinkedQueue<String> requestQueue = new ConcurrentLinkedQueue<>();
+    public static void main(String[] args) {
+        ConcurrentLinkedQueue<String> courseRecords = new ConcurrentLinkedQueue<>();
 
-        // Two threads add registration requests to the queue (10 in total)
-        Thread t1 = new Thread(new RegistrationQueueTask(requestQueue, 1, 5), "RegThread-1");
-        Thread t2 = new Thread(new RegistrationQueueTask(requestQueue, 6, 10), "RegThread-2");
+        // Add registration requests into the queue
+        courseRecords.offer("S001 - STIWK3104");
+        courseRecords.offer("S002 - STIAK1113");
+        courseRecords.offer("S003 - STIDK2033");
+        courseRecords.offer("S004 - STINK2044");
+        courseRecords.offer("S005 - STIWK2013");
+        courseRecords.offer("S006 - STIWK3104");
+        courseRecords.offer("S007 - STIAK1113");
+        courseRecords.offer("S008 - STIDK2033");
+        courseRecords.offer("S009 - STINK2044");
 
-        t1.start();
-        t2.start();
-        t1.join();
-        t2.join();
+        // Display the first request waiting to be processed
+        System.out.println("\n- Display First Request -");
+        System.out.println("First request: " + courseRecords.peek());
 
-        System.out.println("\nTotal requests in queue: " + requestQueue.size());
-
-        // 1. Display the first request waiting to be processed (peek does not remove it)
-        System.out.println("First request waiting: " + requestQueue.peek());
-        System.out.println("Queue size after peek: " + requestQueue.size());
-
-        // 2. Process and remove requests one by one until the queue is empty
-        System.out.println("\n=== Processing Requests ===");
-        String request;
-        while ((request = requestQueue.poll()) != null) {
-            System.out.println("Processing: " + request + " | Remaining: " + requestQueue.size());
+        // Process and remove requests one by one
+        System.out.println("\n- Process All Requests -");
+        while (!courseRecords.isEmpty()) {
+            System.out.println("Processing: " + courseRecords.poll());
         }
 
-        // 3. Confirm the queue is empty
-        System.out.println("\nQueue empty? " + requestQueue.isEmpty());
-        System.out.println("poll() on empty queue: " + requestQueue.poll());
+        // Confirm the queue is empty
+        System.out.println("\n- Check if Queue Empty -");
+        System.out.println("Is queue empty?: " + courseRecords.isEmpty());
     }
 }
