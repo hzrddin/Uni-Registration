@@ -6,14 +6,21 @@ public class ListMain {
     public static void main(String[] args) throws InterruptedException {
         CopyOnWriteArrayList<String> registrationList = new CopyOnWriteArrayList<>();
 
-        // Two registration threads add 25 records each (50 in total)
-        Thread t1 = new Thread(new RegistrationListTask(registrationList, 1, 25), "RegThread-1");
-        Thread t2 = new Thread(new RegistrationListTask(registrationList, 26, 50), "RegThread-2");
+        // Create 50 threads, one per student; each thread adds 1 record
+        Thread[] threads = new Thread[50];
+        for (int i = 1; i <= 50; i++) {
+            threads[i - 1] = new Thread(new RegistrationListTask(registrationList, i, i), "RegThread-" + i);
+        }
 
-        t1.start();
-        t2.start();
-        t1.join();
-        t2.join();
+        // Start all threads first, so they run at the same time
+        for (Thread t : threads) {
+            t.start();
+        }
+
+        // Then wait for all threads to finish
+        for (Thread t : threads) {
+            t.join();
+        }
 
         // 1. Display all registration records
         System.out.println("\n=== All Registration Records ===");
@@ -25,7 +32,7 @@ public class ListMain {
         System.out.println("\nTotal Registration Requests: " + registrationList.size());
 
         // 3. Check whether a specific record exists
-        String search = "S0010 - STIWK3014";
+        String search = "S10 - STIWK3014";
         System.out.println("Contains '" + search + "'? " + registrationList.contains(search));
 
         // 4. Retrieve the record at index 10
