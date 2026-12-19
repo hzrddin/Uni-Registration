@@ -59,7 +59,6 @@ public class ParallelMain {
         courseRecords.put("S049", "STINK2044");
         courseRecords.put("S050", "STIWK2013");
 
-        // Student count for each course (derived automatically)
         ConcurrentHashMap<String, Long> totals = new ConcurrentHashMap<>();
 
         System.out.println("\n- Student Count Per Course -");
